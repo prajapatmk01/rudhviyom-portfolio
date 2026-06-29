@@ -8,6 +8,8 @@ export interface Project {
   imageUrl: string;
   githubUrl?: string;
   liveUrl?: string;
+  featured: boolean;
+  categories: string[];
 }
 
 @Injectable({
@@ -21,7 +23,9 @@ export class ProjectService {
       description: 'Developed real-time data pipelines using Apache Beam and GCP services to process millions of records daily with automatic scaling and error handling.',
       technologies: ['Python', 'Apache Beam', 'GCP', 'BigQuery', 'Pub/Sub', 'Dataflow'],
       imageUrl: 'assets/projects/pipeline.jpg',
-      githubUrl: 'https://github.com/yourusername/gcp-pipeline'
+      githubUrl: 'https://github.com/yourusername/gcp-pipeline',
+      featured: true,
+      categories: ['Data Engineering', 'Cloud Solutions']
     },
     {
       id: 2,
@@ -30,7 +34,9 @@ export class ProjectService {
       technologies: ['Angular', 'TypeScript', 'D3.js', 'Node.js', 'PostgreSQL', 'Docker'],
       imageUrl: 'assets/projects/dashboard.jpg',
       githubUrl: 'https://github.com/yourusername/analytics-dashboard',
-      liveUrl: 'https://analytics-demo.example.com'
+      liveUrl: 'https://analytics-demo.example.com',
+      featured: true,
+      categories: ['Web Development']
     },
     {
       id: 3,
@@ -38,7 +44,9 @@ export class ProjectService {
       description: 'Automated ML model deployment pipeline on GCP using Vertex AI, with CI/CD integration and model monitoring capabilities.',
       technologies: ['Python', 'Vertex AI', 'Docker', 'Kubernetes', 'MLflow', 'FastAPI'],
       imageUrl: 'assets/projects/ml-deployment.jpg',
-      githubUrl: 'https://github.com/yourusername/ml-deployment'
+      githubUrl: 'https://github.com/yourusername/ml-deployment',
+      featured: true,
+      categories: ['Machine Learning', 'Cloud Solutions']
     },
     {
       id: 4,
@@ -47,7 +55,9 @@ export class ProjectService {
       technologies: ['React', 'Node.js', 'Socket.io', 'MongoDB', 'JWT', 'Material-UI'],
       imageUrl: 'assets/projects/chat-app.jpg',
       githubUrl: 'https://github.com/yourusername/chat-app',
-      liveUrl: 'https://chat-demo.example.com'
+      liveUrl: 'https://chat-demo.example.com',
+      featured: false,
+      categories: ['Web Development']
     },
     {
       id: 5,
@@ -55,7 +65,9 @@ export class ProjectService {
       description: 'Serverless architecture for processing data streams using Google Cloud Functions, triggered by Pub/Sub events with automatic scaling.',
       technologies: ['Python', 'Cloud Functions', 'Pub/Sub', 'BigQuery', 'Cloud Storage', 'Terraform'],
       imageUrl: 'assets/projects/serverless.jpg',
-      githubUrl: 'https://github.com/yourusername/serverless-processing'
+      githubUrl: 'https://github.com/yourusername/serverless-processing',
+      featured: false,
+      categories: ['Data Engineering', 'Cloud Solutions']
     },
     {
       id: 6,
@@ -64,7 +76,9 @@ export class ProjectService {
       technologies: ['Angular', 'TypeScript', 'Tailwind CSS', 'SSR', 'PWA', 'Material Design'],
       imageUrl: 'assets/projects/portfolio.jpg',
       githubUrl: 'https://github.com/yourusername/portfolio',
-      liveUrl: 'https://portfolio.example.com'
+      liveUrl: 'https://portfolio.example.com',
+      featured: false,
+      categories: ['Web Development']
     }
   ];
 
@@ -77,6 +91,6 @@ export class ProjectService {
   }
 
   getFeaturedProjects(): Project[] {
-    return this.projects.slice(0, 3);
+    return this.projects.filter(p => p.featured);
   }
 }

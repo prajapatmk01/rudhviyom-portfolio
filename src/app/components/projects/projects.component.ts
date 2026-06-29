@@ -19,8 +19,8 @@ import { SeoService } from '../../services/seo.service';
         </p>
 
         <div class="filter-tabs">
-          <button 
-            *ngFor="let filter of filters" 
+          <button
+            *ngFor="let filter of filters"
             [class.active]="activeFilter === filter"
             (click)="setFilter(filter)"
             class="filter-btn">
@@ -197,7 +197,7 @@ export class ProjectsComponent implements OnInit {
   ngOnInit() {
     this.projects = this.projectService.getProjects();
     this.filteredProjects = this.projects;
-    
+
     this.seoService.updateMeta({
       title: 'Projects - Data Engineering & Development Portfolio',
       description: 'Browse my portfolio of data engineering projects, web applications, and cloud solutions built with modern technologies.'
@@ -206,44 +206,13 @@ export class ProjectsComponent implements OnInit {
 
   setFilter(filter: string) {
     this.activeFilter = filter;
-    
+
     if (filter === 'All') {
       this.filteredProjects = this.projects;
     } else {
-      this.filteredProjects = this.projects.filter(project => {
-        const projectCategories = this.getProjectCategories(project);
-        return projectCategories.includes(filter);
-      });
+      this.filteredProjects = this.projects.filter(project =>
+        project.categories.includes(filter)
+      );
     }
-  }
-
-  private getProjectCategories(project: Project): string[] {
-    const categories: string[] = [];
-    
-    // Check technologies to determine categories
-    const dataEngTech = ['Apache Beam', 'BigQuery', 'Pub/Sub', 'Dataflow', 'Python', 'GCP'];
-    const webDevTech = ['Angular', 'React', 'TypeScript', 'Node.js', 'JavaScript', 'HTML', 'CSS'];
-    const cloudTech = ['GCP', 'AWS', 'Docker', 'Kubernetes', 'Terraform'];
-    const mlTech = ['Vertex AI', 'MLflow', 'TensorFlow', 'Python', 'Jupyter'];
-    
-    const projectTech = project.technologies.map(tech => tech.toLowerCase());
-    
-    if (dataEngTech.some(tech => projectTech.includes(tech.toLowerCase()))) {
-      categories.push('Data Engineering');
-    }
-    
-    if (webDevTech.some(tech => projectTech.includes(tech.toLowerCase()))) {
-      categories.push('Web Development');
-    }
-    
-    if (cloudTech.some(tech => projectTech.includes(tech.toLowerCase()))) {
-      categories.push('Cloud Solutions');
-    }
-    
-    if (mlTech.some(tech => projectTech.includes(tech.toLowerCase()))) {
-      categories.push('Machine Learning');
-    }
-    
-    return categories;
   }
 }
