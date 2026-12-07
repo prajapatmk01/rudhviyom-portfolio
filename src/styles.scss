@@ -239,6 +239,8 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); max-width: 16ch; }
 
 .stage {
   position: relative;
+  display: flex;
+  flex-direction: column;
   min-height: 26rem;
   border-radius: 1.6rem;
   padding: 1.3rem;
@@ -270,16 +272,13 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); max-width: 16ch; }
 .stage-org { margin: 0.4rem 0 0; }
 
 .float {
-  position: absolute;
-  left: 1.1rem;
-  right: 1.1rem;
-  bottom: 6.4rem;
   border-radius: 1.1rem;
   padding: 0.95rem 1rem;
 }
 
+.float:first-of-type { margin-top: auto; }
+.float + .float { margin-top: 0.75rem; }
 .float p:last-child { margin: 0.3rem 0 0; }
-.float-alt { bottom: 1.1rem; }
 
 .block { padding: 3.6rem 0 0; }
 .section-head { margin-bottom: 1.2rem; }
@@ -409,7 +408,7 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); max-width: 16ch; }
 @media (max-width: 980px) {
   .hero, .practice-grid, .award-grid, .work-grid, .writing, .job { grid-template-columns: 1fr; }
   .stats { grid-template-columns: 1fr 1fr; }
-  .stage { min-height: 22rem; }
+  .stage { min-height: auto; }
 }
 
 @media (max-width: 760px) {
@@ -435,7 +434,7 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); max-width: 16ch; }
   .nav nav.open { display: flex; }
   h1 { max-width: none; }
   .stage { min-height: auto; }
-  .float, .float-alt { position: static; margin-top: 0.75rem; }
+  .float:first-of-type { margin-top: 0.75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
