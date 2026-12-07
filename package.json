@@ -7,7 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "build:pages": "ng build --configuration production"
+    "build:pages": "ng build --configuration production && node -e \"require('node:fs').copyFileSync('dist/portfolio-app/browser/index.html','dist/portfolio-app/browser/404.html')\""
   },
   "prettier": {
     "overrides": [
@@ -25,6 +25,7 @@
     "@angular/compiler": "^20.1.0",
     "@angular/core": "^20.1.0",
     "@angular/platform-browser": "^20.1.0",
+    "@angular/router": "^20.1.2",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "^0.15.1"

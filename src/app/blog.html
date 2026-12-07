@@ -1,0 +1,31 @@
+<main id="content" class="page">
+  <section class="block">
+    <div class="section-head">
+      <p class="eyebrow">Blog</p>
+      <h1>Notes from the work.</h1>
+      <p class="lede">Short write-ups of systems that had to run in front of real users. Open a tile to read it.</p>
+    </div>
+    <div class="note-grid">
+      @for (post of posts; track post.slug) {
+        <button type="button" class="note-tile" (click)="open(post)">
+          <p class="dates">{{ post.label }}</p>
+          <h2>{{ post.title }}</h2>
+          <p>{{ post.summary }}</p>
+        </button>
+      }
+    </div>
+  </section>
+</main>
+
+<dialog #note class="note-dialog" aria-labelledby="note-title" (click)="backdrop($event)" (close)="clear()">
+  @if (selected(); as post) {
+    <div class="note-top">
+      <p class="eyebrow">{{ post.label }}</p>
+      <button type="button" class="button button-quiet" (click)="close()">Close</button>
+    </div>
+    <h2 id="note-title">{{ post.title }}</h2>
+    @for (paragraph of post.paragraphs; track paragraph) {
+      <p>{{ paragraph }}</p>
+    }
+  }
+</dialog>
