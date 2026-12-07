@@ -1,0 +1,17 @@
+<main id="content" class="page">
+  <section class="block post">
+    @if (post(); as item) {
+      <p class="eyebrow">{{ item.label }}</p>
+      <h1>{{ item.title }}</h1>
+      @for (paragraph of item.paragraphs; track paragraph) {
+        <p>{{ paragraph }}</p>
+      }
+      <p class="actions"><a class="button button-quiet" routerLink="/blog">All notes</a></p>
+    } @else if (slug()) {
+      <p class="eyebrow">Blog</p>
+      <h1>That note is not here.</h1>
+      <p class="lede">The link does not match a note on this site.</p>
+      <p class="actions"><a class="button button-quiet" routerLink="/blog">All notes</a></p>
+    }
+  </section>
+</main>
