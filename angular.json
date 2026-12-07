@@ -33,6 +33,7 @@
           },
           "configurations": {
             "production": {
+              "baseHref": "/rudhviyom-portfolio/",
               "budgets": [
                 {
                   "type": "initial",

@@ -1,16 +1,221 @@
-<nav class="main-nav">
-  <div class="nav-container">
-    <a routerLink="/home" class="logo">Portfolio</a>
-    <div class="nav-links">
-      <a routerLink="/home">Home</a>
-      <a routerLink="/about">About</a>
-      <a routerLink="/projects">Projects</a>
-      <a routerLink="/skills">Skills</a>
-      <a routerLink="/contact">Contact</a>
-    </div>
-  </div>
-</nav>
+<div class="aurora" aria-hidden="true">
+  <span class="blob blob-pink"></span>
+  <span class="blob blob-cyan"></span>
+  <span class="blob blob-violet"></span>
+</div>
+<div class="cursor-glow" aria-hidden="true" [style.left.px]="glowX()" [style.top.px]="glowY()"></div>
 
-<main>
-  <router-outlet></router-outlet>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="nav">
+  <a class="brand" href="#top" (click)="closeMenu()">
+    <span class="mark" aria-hidden="true">MK</span>
+    <span class="brand-copy">
+      <strong>Mahesh Kumar</strong>
+      <small>Forward Deployed Engineer</small>
+    </span>
+  </a>
+  <button
+    class="menu"
+    type="button"
+    [attr.aria-expanded]="menuOpen()"
+    aria-controls="site-nav"
+    (click)="toggleMenu()">
+    {{ menuOpen() ? 'Close' : 'Menu' }}
+  </button>
+  <nav id="site-nav" [class.open]="menuOpen()">
+    <a href="#practice" (click)="closeMenu()">Practice</a>
+    <a href="#work" (click)="closeMenu()">Work</a>
+    <a href="#experience" (click)="closeMenu()">Experience</a>
+    <a href="#recognition" (click)="closeMenu()">Recognition</a>
+    <a class="button" [href]="profile.linkedin" target="_blank" rel="noopener noreferrer">Let’s talk</a>
+  </nav>
+</header>
+
+<main id="content">
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <p class="eyebrow">Forward deployed engineer · AI · {{ profile.location }}</p>
+      <h1>I ship AI <span>where the work happens.</span></h1>
+      <p class="lede">{{ profile.lede }}</p>
+      <div class="actions">
+        <a class="button" href="#work">View my work</a>
+        <a class="button button-quiet" [href]="'mailto:' + profile.email">Email</a>
+        <a class="button button-quiet" [href]="profile.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+      <dl class="stats">
+        @for (stat of profile.stats; track stat.label) {
+          <div>
+            <dt>{{ stat.value }}</dt>
+            <dd>{{ stat.label }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+
+    <aside class="stage" aria-label="How the work shows up">
+      <div class="orb" aria-hidden="true"></div>
+      <p class="stage-kicker">Now</p>
+      <p class="stage-role">{{ profile.role }}</p>
+      @if (profile.org) {
+        <p class="stage-org">{{ profile.org }}</p>
+      }
+      <article class="float">
+        <p class="float-label">In production</p>
+        <p>Multi-agent support, grounded in the documents the organization already trusts.</p>
+      </article>
+      <article class="float float-alt">
+        <p class="float-label">The job</p>
+        <p>Leave the model only when the people who own the process can run it.</p>
+      </article>
+    </aside>
+  </section>
+
+  <section class="block" id="practice">
+    <div class="section-head">
+      <p class="eyebrow">What I do</p>
+      <h2>From a model to a system someone relies on.</h2>
+    </div>
+    <div class="practice-grid">
+      @for (item of profile.practices; track item.index) {
+        <article class="panel">
+          <span class="index">{{ item.index }}</span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.text }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="block" id="work">
+    <div class="section-head">
+      <p class="eyebrow">Selected work</p>
+      <h2>Systems that had to survive contact with users.</h2>
+    </div>
+    <div class="work-grid">
+      @for (item of profile.work; track item.title; let i = $index) {
+        <article
+          class="case"
+          [class.open]="openWork() === i"
+          [attr.data-tone]="i"
+          tabindex="0"
+          (click)="selectWork(i)"
+          (keyup.enter)="selectWork(i)">
+          <div class="case-banner" aria-hidden="true">
+            <span>0{{ i + 1 }}</span>
+          </div>
+          <div class="case-body">
+            <p class="dates">{{ item.period }}</p>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.summary }}</p>
+            <ul class="tags">
+              @for (tag of item.tags; track tag) {
+                <li>{{ tag }}</li>
+              }
+            </ul>
+            @if (item.links.length) {
+              <p class="links">
+                @for (link of item.links; track link.href) {
+                  <a [href]="link.href" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+                }
+              </p>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="block" id="skills">
+    <div class="section-head">
+      <p class="eyebrow">Stack</p>
+      <h2>The tools the deployed work actually used.</h2>
+    </div>
+    <ul class="stack">
+      @for (tool of profile.stack; track tool) {
+        <li>{{ tool }}</li>
+      }
+    </ul>
+    <ul class="tags credentials">
+      @for (item of profile.credentials; track item) {
+        <li>{{ item }}</li>
+      }
+    </ul>
+  </section>
+
+  <section class="block" id="experience">
+    <div class="section-head">
+      <p class="eyebrow">Experience</p>
+      <h2>Inside the organizations, not beside them.</h2>
+    </div>
+    <div class="timeline">
+      @for (job of profile.experience; track job.role + job.dates) {
+        <article class="job">
+          <p class="dates">{{ job.dates }}</p>
+          <div>
+            <h3>{{ job.role }}</h3>
+            <p class="org">{{ job.org ? job.org + ' · ' + job.place : job.place }}</p>
+            @if (job.summary) {
+              <p>{{ job.summary }}</p>
+            }
+            @if (job.points.length) {
+              <ul>
+                @for (point of job.points; track point) {
+                  <li>{{ point }}</li>
+                }
+              </ul>
+            }
+          </div>
+        </article>
+      }
+    </div>
+    <p class="meta">{{ profile.education.degree }} · {{ profile.education.school }}, {{ profile.education.dates }}, CGPA {{ profile.education.cgpa }}. {{ profile.languages }}</p>
+  </section>
+
+  <section class="block" id="recognition">
+    <div class="section-head">
+      <p class="eyebrow">Recognition</p>
+      <h2>Awards, writing, and patents in India and Australia.</h2>
+    </div>
+    <div class="award-grid">
+      @for (award of profile.awards; track award.title) {
+        <article class="panel">
+          <h3>{{ award.title }}</h3>
+          <p>{{ award.detail }}</p>
+        </article>
+      }
+    </div>
+    <div class="writing">
+      @for (item of profile.publications; track item.title) {
+        <article>
+          <h3><a [href]="item.href" target="_blank" rel="noopener noreferrer">{{ item.title }}</a></h3>
+          <p>{{ item.detail }}</p>
+        </article>
+      }
+    </div>
+    <p class="meta">{{ profile.patentNote }}</p>
+    <ul class="patents">
+      @for (patent of profile.patents; track patent) {
+        <li>{{ patent }}</li>
+      }
+    </ul>
+  </section>
+
+  <section class="cta" id="contact">
+    <p class="eyebrow">Let’s work</p>
+    <h2>Have a system that has to work in front of real users?</h2>
+    <p>Email, phone, LinkedIn, or GitHub.</p>
+    <div class="actions">
+      <a class="button" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+      <a class="button button-quiet" [href]="'tel:' + profile.phoneHref">{{ profile.phone }}</a>
+      <a class="button button-quiet" [href]="profile.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="button button-quiet" [href]="profile.github" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </section>
 </main>
+
+<footer class="footer">
+  <span class="mark" aria-hidden="true">MK</span>
+  <p>© {{ year }} {{ profile.name }} · {{ profile.location }}</p>
+  <a [href]="profile.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+</footer>
