@@ -38,6 +38,10 @@ credentials.json
 !.vscode/extensions.json
 .history/*
 
+# Local editor workspaces
+*.code-workspace
+.cursor/
+
 # Miscellaneous
 /.angular/
 .sass-cache/
