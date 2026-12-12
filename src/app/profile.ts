@@ -26,10 +26,9 @@ export const profile = {
   org: '',
   location: 'Hyderabad, India',
   email: 'Prajapatmk088@gmail.com',
-  phone: '+91 9115512485',
-  phoneHref: '+919115512485',
   linkedin: 'https://www.linkedin.com/in/prajapatmk/',
   github: 'https://github.com/prajapatmk',
+  x: 'https://x.com/AIexperto',
   lede: 'I work as a forward deployed engineer in AI. I sit with the operation, ship the system, and stay until people use it. That is finance data AI in the current role, after building enterprise AI at Tata Consultancy Services.',
   practices: [
     { index: '01', title: 'Deployed systems', text: 'Put a model into the workflow people already have, then measure whether the queue actually gets shorter.' },

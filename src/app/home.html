@@ -8,6 +8,7 @@
         <a class="button" href="#work">View my work</a>
         <a class="button button-quiet" [href]="'mailto:' + profile.email">Email</a>
         <a class="button button-quiet" [href]="profile.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="button button-quiet" [href]="profile.x" target="_blank" rel="noopener noreferrer">X</a>
       </div>
       <dl class="stats">
         @for (stat of profile.stats; track stat.label) {
@@ -170,11 +171,11 @@
   <section class="cta" id="contact">
     <p class="eyebrow">Let’s work</p>
     <h2>Have a system that has to work in front of real users?</h2>
-    <p>Email, phone, LinkedIn, or GitHub.</p>
+    <p>Email, LinkedIn, X, or GitHub.</p>
     <div class="actions">
       <a class="button" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
-      <a class="button button-quiet" [href]="'tel:' + profile.phoneHref">{{ profile.phone }}</a>
       <a class="button button-quiet" [href]="profile.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="button button-quiet" [href]="profile.x" target="_blank" rel="noopener noreferrer">X</a>
       <a class="button button-quiet" [href]="profile.github" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </section>
